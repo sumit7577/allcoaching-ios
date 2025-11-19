@@ -1,6 +1,5 @@
 package org.student.allcoaching.data.network
 
-import allcoaching_student.composeapp.generated.resources.Res
 import io.github.vinceglb.filekit.PlatformFile
 import io.github.vinceglb.filekit.dialogs.FileKitType
 import org.student.allcoaching.data.network.common.ApiViewResponse

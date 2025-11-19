@@ -63,6 +63,11 @@ kotlin {
 
             implementation(libs.sdp.kmp)
 
+            implementation(libs.filekit.core)
+            implementation(libs.filekit.dialogs)
+            implementation(libs.filekit.dialogs.compose)
+            implementation(libs.filekit.coil)
+
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

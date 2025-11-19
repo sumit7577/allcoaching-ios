@@ -1,6 +1,5 @@
 package org.student.allcoaching.data.network.splash.request
 
-import allcoaching_student.composeapp.generated.resources.Res
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 

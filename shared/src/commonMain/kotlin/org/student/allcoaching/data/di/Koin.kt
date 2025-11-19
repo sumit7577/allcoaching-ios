@@ -3,8 +3,6 @@ package org.student.allcoaching.data.di
 import kotlinx.serialization.json.Json
 import org.koin.compose.viewmodel.dsl.viewModel
 import org.koin.dsl.module
-import org.student.allcoaching.SharedViewModel
-import org.student.allcoaching.TokenManager
 import org.student.allcoaching.business.core.AppDataStore
 import org.student.allcoaching.business.core.AppDataStoreManager
 import org.student.allcoaching.business.core.KtorHttpClient
@@ -13,10 +11,6 @@ import org.student.allcoaching.business.interactors.main.GetInstituteInteractor
 import org.student.allcoaching.common.Context
 import org.student.allcoaching.data.network.MainService
 import org.student.allcoaching.data.network.MainServiceImpl
-import org.student.allcoaching.ui.main.home.viewModel.HomeViewModel
-import org.student.allcoaching.ui.main.institute.viewModel.InstituteViewModel
-import org.student.allcoaching.ui.main.video.viewModel.VideoViewModel
-import org.koin.compose.viewmodel.dsl.viewModelOf
 import org.student.allcoaching.business.interactors.main.AttemptAnwerInteractor
 import org.student.allcoaching.business.interactors.main.CoursePurchaseInteractor
 import org.student.allcoaching.business.interactors.main.FreeTestInteractors
@@ -48,16 +42,6 @@ import org.student.allcoaching.business.interactors.main.splash.LoginInteractor
 import org.student.allcoaching.business.interactors.main.splash.OtpInteractor
 import org.student.allcoaching.business.interactors.main.splash.SignUpInteractor
 import org.student.allcoaching.business.interactors.main.splash.UpdateUserInteractor
-import org.student.allcoaching.ui.main.testseries.viewModel.TestSeriesViewModel
-import org.student.allcoaching.ui.main.TestAnalysis.viewModel.TestAnalysisViewModel
-import org.student.allcoaching.ui.main.community.viewModel.CommunityViewModel
-import org.student.allcoaching.ui.main.course.viewModel.CourseViewModel
-import org.student.allcoaching.ui.main.educators.viewModel.EducatorsViewModel
-import org.student.allcoaching.ui.main.enrollment.viewModel.EnrollmentViewModel
-import org.student.allcoaching.ui.main.freeTest.viewModel.FreeTestViewModel
-import org.student.allcoaching.ui.main.profile.viewModel.EditProfileViewModel
-import org.student.allcoaching.ui.splash.viewModel.LoginViewModel
-import kotlin.math.sin
 
 fun appModule(context: Context) = module {
     single { Json { isLenient = true; ignoreUnknownKeys = true } }
@@ -66,7 +50,7 @@ fun appModule(context: Context) = module {
     }
     single<MainService> { MainServiceImpl(get(),get()) }
     single<AppDataStore> { AppDataStoreManager(context) }
-    factory { SharedViewModel(get()) }
+    /*factory { SharedViewModel(get()) }
     factory { HomeViewModel(get(),get(),get()) }
     single { InstituteViewModel(get(),get(),get(),get(),get(),get(),get(),get(),get(),get(),get()) }
     single { CourseViewModel(get(),get(),get(),get(),get(),get(),get()) }
@@ -78,7 +62,7 @@ fun appModule(context: Context) = module {
     single { LoginViewModel(get(),get(),get(),get()) }
     single { TestSeriesViewModel(get(),get(),get()) }
     single { TestAnalysisViewModel(get(),get()) }
-    single { TokenManager(get()) }
+    single { TokenManager(get()) }*/
     single { GetHomeInteractor(get(),get()) }
     single { GetInstituteInteractor(get()) }
     single { InsToggleFollowInteractor(get()) }
@@ -112,5 +96,5 @@ fun appModule(context: Context) = module {
     single { GetTestSeriesInteractor(get()) }
     single { UpdateUserInteractor(get()) }
     single{ FreeTestInteractors(get()) }
-    single{ FreeTestViewModel(get(),get()) }
+    //single{ FreeTestViewModel(get(),get()) }
 }
